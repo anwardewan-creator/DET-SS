@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speaking Sample — DET Practice & 2026 Scoring</title>
+<style>
+:root {
+  --green: #58CC02; --green-dark: #46A302; --blue: #1CB0F6; --blue-dark: #1899D6;
+  --red: #FF4B4B; --amber: #FF9600; --purple: #7C3AED; --bg: #F4F7FA; --card: #FFFFFF;
+  --text: #1F2937; --muted: #6B7280; --border: #E5E7EB; --radius: 14px;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; }
+.brand-badge { background: var(--amber); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; text-transform: uppercase; }
+.topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pill { background: #F3F4F6; border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.pill.timer { background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8; font-variant-numeric: tabular-nums; }
+.pill.timer.prep { background: #FFFBEB; border-color: #FDE68A; color: #B45309; }
+.pill.timer.rec { background: #FEF2F2; border-color: #FECACA; color: #DC2626; }
+.container { max-width: 1040px; margin: 22px auto; padding: 0 18px 60px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); margin-bottom: 18px; }
+h1, h2, h3 { margin-top: 0; }
+.btn { border: none; border-radius: 10px; padding: 10px 18px; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 6px; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--green); color: #fff; box-shadow: 0 3px 0 var(--green-dark); }
+.btn-primary:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-1px); }
+.btn-blue { background: var(--blue); color: #fff; box-shadow: 0 3px 0 var(--blue-dark); }
+.btn-danger { background: var(--red); color: #fff; box-shadow: 0 3px 0 #DC2626; }
+.btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+.btn-sm { padding: 6px 12px; font-size: 0.82rem; border-radius: 8px; }
+.meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+.meta-box { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.meta-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; }
+.meta-val { font-size: 0.9rem; font-weight: 700; margin-top: 2px; }
+.score-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; background: linear-gradient(135deg, #FFFBEB, #EFF6FF); border: 1.5px solid #FDE68A; border-radius: var(--radius); padding: 18px; margin-bottom: 18px; text-align: center; }
+.score-big { font-size: 2.2rem; font-weight: 900; color: #B45309; line-height: 1.1; }
+.score-sub { font-size: 0.82rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
+.tag-ok { background: #DCFCE7; color: #166534; }
+.tag-bad { background: #FEE2E2; color: #991B1B; }
+.tag-mid { background: #FEF3C7; color: #92400E; }
+.tag-info { background: #DBEAFE; color: #1E40AF; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+th { background: #F8FAFC; font-weight: 700; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+.modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 18px; }
+.modal-bg.open { display: flex; }
+.modal { background: #fff; border-radius: var(--radius); max-width: 820px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 24px; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.flex-gap { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+textarea, select { font-family: inherit; font-size: 0.96rem; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 10px 12px; width: 100%; line-height: 1.55; }
+.hidden { display: none !important; }
+.tip-box { background: #FFFBEB; border-left: 4px solid var(--amber); padding: 10px 14px; border-radius: 8px; font-size: 0.88rem; margin: 12px 0; }
+.nav-select { width: auto; min-width: 240px; padding: 7px 10px; font-size: 0.88rem; }
+.split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+@media (max-width: 820px) { .split-grid { grid-template-columns: 1fr; } }
+.photo-frame { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; max-height: 390px; object-fit: contain; background: #111827; }
+.prompt-box { background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 16px 18px; font-size: 1.05rem; margin-bottom: 14px; }
+.rec-box { background: #FEF2F2; border: 1.5px solid #FCA5A5; border-radius: 12px; padding: 16px; text-align: center; margin: 12px 0; }
+.rec-dot { width: 12px; height: 12px; border-radius: 50%; background: #DC2626; display: inline-block; margin-right: 6px; animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+.diag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin: 14px 0; }
+.diag-box { background: #FAFBFD; border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
+.diag-num { font-size: 1.35rem; font-weight: 800; color: #111827; }
+.diag-lbl { font-size: 0.74rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+.rubric-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; background: #FAFBFD; }
+.band-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.band-btn { padding: 6px 11px; border-radius: 8px; border: 1.5px solid #CBD5E1; background: #fff; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+.band-btn.active { background: var(--amber); color: #fff; border-color: #D97706; }
+.desc-box { font-size: 0.85rem; color: #374151; background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; padding: 9px 12px; margin-top: 6px; }
+.sample-box { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 0.88rem; }
+.step-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.step-pill { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: #E5E7EB; color: #4B5563; }
+.step-pill.active { background: var(--amber); color: #fff; }
+.step-pill.done { background: #DCFCE7; color: #166534; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><span class="brand-badge">DET 2026</span><span>Speaking Sample</span></div>
+  <div class="topbar-right">
+    <span class="pill">Speaking Criteria (6) · Shared with Institutions</span>
+    <span class="pill timer" id="timerPill">⏱ --:--</span>
+    <label class="pill" style="cursor:pointer;"><input type="checkbox" id="untimedToggle" style="width:auto;margin:0;"> Untimed</label>
+    <button class="btn btn-outline btn-sm" onclick="toggleGuideModal(true)">📘 2026 Scoring Guide</button>
+  </div>
+</div>
+<div class="container">
+  <div class="card" id="introCard">
+    <div class="flex-between"><h2 style="margin:0;">Speaking Sample</h2><span class="tag tag-mid">DET Practice Vol. 4 (2026)</span></div>
+    <div class="meta-grid"><div class="meta-box"><div class="meta-label">Time</div><div class="meta-val">0:30 prep + 3:00 speak</div></div><div class="meta-box"><div class="meta-label">Questions / Test</div><div class="meta-val">1 (5 in book)</div></div><div class="meta-box"><div class="meta-label">Adaptive</div><div class="meta-val">No</div></div><div class="meta-box"><div class="meta-label">Subscores</div><div class="meta-val">Speaking (Conv. & Prod.)</div></div><div class="meta-box"><div class="meta-label">Scoring</div><div class="meta-val">6 Speaking Criteria</div></div></div>
+    
+<p class="tip-box"><strong>Tip:</strong> Speak for 1–3 minutes, stay relevant to all parts of the prompt, and support your ideas with clear reasons and concrete examples.</p>
+<div class="flex-gap">
+  <select id="promptSelect" class="nav-select" style="min-width:320px;"><option value="1">Prompt 1: Should schools spend more time teaching students how to co...</option><option value="2">Prompt 2: Think of advice someone gave you that you still remember t...</option><option value="3">Prompt 3: Why is learning history useful? How do events from the pas...</option><option value="4">Prompt 4: Are today’s cities good places for people to stay healthy?...</option><option value="5">Prompt 5: Think about a time you found a better way to do something,...</option></select>
+  <button class="btn btn-primary" onclick="startPrompt()">▶ Start (30s Prep + 3:00 Speak)</button>
+</div>
+
+  </div>
+  <div id="appRoot"></div>
+</div>
+<div class="modal-bg" id="guideModal" onclick="if(event.target===this) toggleGuideModal(false)">
+  <div class="modal">
+    <div class="flex-between" style="margin-bottom:12px;"><h2 style="margin:0;">📘 2026 DET Scoring Guide — Speaking Sample</h2><button class="btn btn-outline btn-sm" onclick="toggleGuideModal(false)">✕ Close</button></div>
+    
+<p><strong>Format &amp; Timing (Section 4.8):</strong> Up to <strong>30 seconds</strong> to read and plan, then up to <strong>3:00 (180 seconds)</strong> to speak. The prompt stays visible while you speak. Not adaptive; 1 question per test (5 prompts in Volume 4).</p>
+<p><strong>Institutional Sharing:</strong> In addition to contributing to your <strong>Speaking</strong> subscore (Conversation &amp; Production), a video/audio recording of your Speaking Sample is shared directly with institutions you send your scores to.</p>
+<p><strong>Scoring Criteria (Section 5.1–5.3):</strong> Scored on all 6 Speaking Criteria: <em>Content, Discourse Coherence, Fluency, Grammar, Lexis, and Pronunciation</em>.</p>
+
+  </div>
+</div>
+<script>
+const DET_EQUIV = [
+  {det:160, cefr:'C2', ielts:'8.5–9.0', toefl:'120'},
+  {det:155, cefr:'C2', ielts:'8.0', toefl:'119'},
+  {det:150, cefr:'C1', ielts:'8.0', toefl:'117–118'},
+  {det:145, cefr:'C1', ielts:'7.5', toefl:'113–116'},
+  {det:140, cefr:'C1', ielts:'7.5', toefl:'109–112'},
+  {det:135, cefr:'C1', ielts:'7.0', toefl:'104–108'},
+  {det:130, cefr:'C1', ielts:'7.0', toefl:'98–103'},
+  {det:125, cefr:'B2', ielts:'6.5', toefl:'93–97'},
+  {det:120, cefr:'B2', ielts:'6.5', toefl:'87–92'},
+  {det:115, cefr:'B2', ielts:'6.0', toefl:'82–86'},
+  {det:110, cefr:'B2', ielts:'6.0', toefl:'76–81'},
+  {det:105, cefr:'B2', ielts:'6.0', toefl:'70–75'},
+  {det:100, cefr:'B2', ielts:'5.5', toefl:'65–69'},
+  {det:95, cefr:'B1', ielts:'5.5', toefl:'59–64'},
+  {det:90, cefr:'B1', ielts:'5.0', toefl:'53–58'},
+  {det:85, cefr:'B1', ielts:'5.0', toefl:'47–52'},
+  {det:80, cefr:'B1', ielts:'5.0', toefl:'41–46'},
+  {det:75, cefr:'B1', ielts:'4.5', toefl:'35–40'},
+  {det:70, cefr:'B1', ielts:'4.5', toefl:'30–34'},
+  {det:65, cefr:'B1', ielts:'4.5', toefl:'24–29'},
+  {det:60, cefr:'B1', ielts:'4.0', toefl:'18–23'},
+  {det:55, cefr:'A1–A2', ielts:'0–4.0', toefl:'0–17'}
+];
+function roundUpTo5(score) { return Math.min(160, Math.ceil(Math.max(10, Math.min(160, score)) / 5) * 5); }
+function getEquiv(det) { const s = roundUpTo5(det); return DET_EQUIV.find(r => s >= r.det) || DET_EQUIV[DET_EQUIV.length-1]; }
+function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function formatTime(sec) { const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+function toggleGuideModal(show) { const el = document.getElementById('guideModal'); if (el) el.classList.toggle('open', !!show); }
+function speakText(text, onEnd) {
+  if (!('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.96;
+  u.onend = () => { if (onEnd) onEnd(); };
+  window.speechSynthesis.speak(u);
+}
+
+const BANDS = [
+  {id:'10-25', label:'10–25 (A1)', val:20},
+  {id:'30-55', label:'30–55 (A1–A2)', val:45},
+  {id:'60-95', label:'60–95 (B1)', val:80},
+  {id:'100-125', label:'100–125 (B2)', val:115},
+  {id:'130-150', label:'130–150 (C1)', val:140},
+  {id:'155-160', label:'155–160 (C2)', val:158}
+];
+
+const SPEAKING_RUBRIC = {
+  content: {
+    name: 'Content (Task Achievement, Relevance, Development)',
+    desc: {
+      '10-25': 'Does not complete the task; only 1–2 words or very brief/off-topic answer.',
+      '30-55': 'Basic attempt; mentions 1–2 points without developing or explaining them.',
+      '60-95': 'Responds to part of the prompt; short, general, or repetitive with limited support.',
+      '100-125': 'Addresses most required points with relevant ideas; some points only partially developed.',
+      '130-150': 'Clearly and appropriately addresses the prompt with relevant details and examples.',
+      '155-160': 'Fully addresses all parts of the prompt; well-developed, engaging, with strong control of style and tone.'
+    }
+  },
+  coherence: {
+    name: 'Discourse Coherence (Clarity, Cohesion, Progression)',
+    desc: {
+      '10-25': 'Ideas are hard to follow and disconnected; listener must repeatedly ask for clarification.',
+      '30-55': 'Repetitive and only partly coherent; ideas listed without clear links.',
+      '60-95': 'Somewhat organized using basic linkers (and, but, because, so); connections sometimes unclear.',
+      '100-125': 'Mostly easy to follow; ideas grouped logically with linking words and referencing.',
+      '130-150': 'Generally well-structured and easy to follow; cohesive devices used effectively.',
+      '155-160': 'Well-structured and very easy to follow throughout; logical sequencing and natural cohesion.'
+    }
+  },
+  fluency: {
+    name: 'Fluency (Speed ~140 WPM, Natural Chunking, Minimal Breakdowns)',
+    desc: {
+      '10-25': 'Isolated words or short phrases; very slow delivery; repeated breakdowns and long silent pauses.',
+      '30-55': 'Short stretches of speech; slow delivery with frequent long pauses, restarts, or self-corrections.',
+      '60-95': 'Short stretches of connected speech; frequent long unfilled pauses mid-clause that affect understanding.',
+      '100-125': 'Can speak at length on familiar topics, with some hesitations, self-corrections, or longer pauses.',
+      '130-150': 'Steady pace; speaks at length without frequent breakdowns; brief natural pauses or fillers do not disrupt flow.',
+      '155-160': 'Smooth and steady (~140+ WPM); brief pauses (<2s) only in natural places; occasional fillers never interrupt flow.'
+    }
+  },
+  grammar: {
+    name: 'Grammar (Complexity, Accuracy, Flexibility & Control)',
+    desc: {
+      '10-25': 'Only basic grammar with very frequent errors that seriously impede understanding.',
+      '30-55': 'Basic structures (present simple/continuous) with frequent errors impacting understanding.',
+      '60-95': 'Limited range of structures; some errors impact communication.',
+      '100-125': 'Range of structures (complex sentences, modals, relative clauses, conditionals); errors rarely block meaning.',
+      '130-150': 'Variety of structures (passive, conditionals, complex clauses) used accurately most of the time.',
+      '155-160': 'Wide range of structures used flexibly and precisely; errors are rare (native-like slips only).'
+    }
+  },
+  lexis: {
+    name: 'Lexis (Diversity, Sophistication, Word Choice)',
+    desc: {
+      '10-25': 'Extremely limited vocabulary; relies on general words (thing, good, nice); unclear word choices.',
+      '30-55': 'Limited range of common vocabulary; imprecise word choices and frequent repetition.',
+      '60-95': 'Mostly appropriate but limited range; relies on general words and repetition.',
+      '100-125': 'Mostly appropriate and clear; some repetition or imprecise choices that rarely affect understanding.',
+      '130-150': 'Wide and appropriate word use; common collocations and some idiomatic language.',
+      '155-160': 'Broad and precise range of vocabulary; effective use of collocations and idiomatic language.'
+    }
+  },
+  pronunciation: {
+    name: 'Pronunciation (Intelligibility, Sounds, Word/Sentence Stress, Intonation)',
+    desc: {
+      '10-25': 'Speech is mostly unintelligible; stress, rhythm, and intonation are uncontrolled.',
+      '30-55': 'Produces basic sounds; words often unclear; errors cause misunderstanding and require listener effort.',
+      '60-95': 'Some words unclear and intonation missing/inappropriate at times, resulting in occasional unintelligibility.',
+      '100-125': 'Sounds, intonation, and stress mostly accurate; occasional inaccuracies may affect intelligibility.',
+      '130-150': 'Easy to understand; occasional stress or intonation issues do not affect clarity (any standard accent accepted).',
+      '155-160': 'Clear, natural throughout; accurate stress, rhythm, and intonation; effortless to understand.'
+    }
+  }
+};
+
+function valToBandId(v) {
+  if (v <= 25) return '10-25';
+  if (v <= 55) return '30-55';
+  if (v <= 95) return '60-95';
+  if (v <= 125) return '100-125';
+  if (v <= 150) return '130-150';
+  return '155-160';
+}
+
+// Browser audio recorder + optional SpeechRecognition helper
+let mediaRecorder = null, audioChunks = [], mediaStream = null, recStartTs = 0, speechRec = null, liveTranscript = '';
+
+async function startMicRecording(onTranscriptUpdate) {
+  audioChunks = [];
+  liveTranscript = '';
+  recStartTs = Date.now();
+  try {
+    mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    mediaRecorder = new MediaRecorder(mediaStream);
+    mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+    mediaRecorder.start();
+  } catch (err) {
+    console.warn('Mic unavailable:', err);
+    mediaRecorder = null;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR) {
+    try {
+      speechRec = new SR();
+      speechRec.lang = 'en-US';
+      speechRec.continuous = true;
+      speechRec.interimResults = true;
+      let finalStr = '';
+      speechRec.onresult = (ev) => {
+        let interim = '';
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          if (ev.results[i].isFinal) finalStr += ev.results[i][0].transcript + ' ';
+          else interim += ev.results[i][0].transcript;
+        }
+        liveTranscript = (finalStr + interim).trim();
+        if (onTranscriptUpdate) onTranscriptUpdate(liveTranscript);
+      };
+      speechRec.start();
+    } catch (e) { speechRec = null; }
+  }
+}
+
+function stopMicRecording() {
+  return new Promise(resolve => {
+    const durationSec = Math.max(1, Math.round((Date.now() - recStartTs) / 1000));
+    if (speechRec) { try { speechRec.stop(); } catch(e){} speechRec = null; }
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(audioChunks, { type: 'audio/webm' });
+        const url = URL.createObjectURL(blob);
+        if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+        resolve({ audioUrl: url, durationSec, transcript: liveTranscript });
+      };
+      mediaRecorder.stop();
+    } else {
+      if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+      resolve({ audioUrl: null, durationSec, transcript: liveTranscript });
+    }
+  });
+}
+
+function analyzeSpeech(transcript, durationSec, targetSec) {
+  const clean = (transcript || '').trim();
+  const words = clean ? clean.split(/\s+/).filter(Boolean) : [];
+  const wc = words.length;
+  const wpm = durationSec > 0 ? Math.round((wc / durationSec) * 60) : 0;
+  const norm = words.map(w => w.toLowerCase().replace(/[^a-z']/g,'')).filter(Boolean);
+  const uniq = new Set(norm).size;
+  const ttr = norm.length ? Math.round((uniq / norm.length) * 100) : 0;
+  const fillers = (clean.match(/\b(um|uh|eh|em|er|like|you know)\b/gi) || []).length;
+  const durRatio = Math.min(1, durationSec / Math.max(15, targetSec * 0.75));
+  let est = 115;
+  if (wc > 0) {
+    const wpmFactor = Math.min(1, wpm / 135);
+    const fillerPen = Math.min(25, fillers * 3);
+    est = roundUpTo5(35 + durRatio * 45 + wpmFactor * 55 + Math.min(25, ttr * 0.4) - fillerPen);
+  } else {
+    est = roundUpTo5(40 + durRatio * 75);
+  }
+  return {
+    wc, wpm, ttr, fillers, durationSec,
+    scores: { content: est, coherence: est, fluency: est, grammar: est, lexis: est, pronunciation: 115 }
+  };
+}
+
+let speakRubric = { content:115, coherence:115, fluency:115, grammar:115, lexis:115, pronunciation:115 };
+
+function renderSpeakingScorePanel(containerId, diag, audioHtml, transcriptVal, samplesHtml, onRecompute) {
+  speakRubric = { ...diag.scores };
+  const el = document.getElementById(containerId);
+  const avg = roundUpTo5(Object.values(speakRubric).reduce((a,b)=>a+b,0) / 6);
+  const eq = getEquiv(avg);
+  const rubHtml = Object.entries(SPEAKING_RUBRIC).map(([k, info]) => {
+    const bId = valToBandId(speakRubric[k]);
+    return `<div class="rubric-card">
+      <div class="flex-between"><strong>${info.name}</strong><span class="tag tag-mid" id="stag_${k}">Est. ${speakRubric[k]} (${bId})</span></div>
+      <div class="band-row">${BANDS.map(b => `<button class="band-btn ${b.id===bId?'active':''}" data-sk="${k}" data-sb="${b.id}" onclick="selectSpeakBand('${k}','${b.id}',${b.val})">${b.label}</button>`).join('')}</div>
+      <div class="desc-box" id="sdesc_${k}">${info.desc[bId]}</div>
+    </div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="score-hero">
+      <div><div class="score-big" id="sFinalDet">${avg}</div><div class="score-sub">Est. DET Speaking Subscore (10–160)</div></div>
+      <div><div class="score-big" style="color:var(--blue-dark);" id="sFinalCefr">${eq.cefr}</div><div class="score-sub" id="sFinalEquiv">IELTS ${eq.ielts} · TOEFL ${eq.toefl}</div></div>
+      <div><div class="score-big" style="color:var(--purple);">${diag.wpm || '—'}</div><div class="score-sub">Words/Min (C1–C2 ≈ 130–140+ WPM)</div></div>
+    </div>
+    ${audioHtml}
+    <div style="margin:12px 0;">
+      <label style="font-weight:700;font-size:0.86rem;">Transcript (auto-captured via Web Speech API where supported, or type/paste to analyze WPM &amp; lexis):</label>
+      <textarea id="manualTransBox" rows="4" placeholder="Your spoken transcript will appear here...">${escHtml(transcriptVal || '')}</textarea>
+      <div style="text-align:right;margin-top:6px;"><button class="btn btn-outline btn-sm" onclick="reanalyzeTranscript()">↻ Recalculate Metrics from Transcript</button></div>
+    </div>
+    <div class="diag-grid">
+      <div class="diag-box"><div class="diag-num">${formatTime(diag.durationSec)}</div><div class="diag-lbl">Speaking Duration</div></div>
+      <div class="diag-box"><div class="diag-num">${diag.wc}</div><div class="diag-lbl">Words Spoken</div></div>
+      <div class="diag-box"><div class="diag-num">${diag.ttr}%</div><div class="diag-lbl">Lexical Diversity</div></div>
+      <div class="diag-box"><div class="diag-num">${diag.fillers}</div><div class="diag-lbl">Fillers (um/uh/like)</div></div>
+    </div>
+    <h3>Official 2026 DET Speaking Criteria Rubric (Section 5.1–5.3)</h3>
+    <p style="font-size:0.86rem;color:var(--muted);margin-top:-4px;">Listen back to your recording above and select the best-matching band for all 6 criteria (Content, Discourse Coherence, Fluency, Grammar, Lexis, Pronunciation):</p>
+    ${rubHtml}
+    ${samplesHtml ? `<details style="margin-top:14px;"><summary style="cursor:pointer;font-weight:700;">📚 Official 2026 Scored Sample Benchmarks (Section 6)</summary>${samplesHtml}</details>` : ''}
+  `;
+  window._recomputeCb = onRecompute;
+}
+
+function reanalyzeTranscript() {
+  if (window._recomputeCb) window._recomputeCb(document.getElementById('manualTransBox').value);
+}
+
+function selectSpeakBand(key, bandId, val) {
+  speakRubric[key] = val;
+  document.querySelectorAll(`[data-sk="${key}"]`).forEach(b => b.classList.toggle('active', b.dataset.sb === bandId));
+  document.getElementById('stag_' + key).textContent = `Selected ${val} (${bandId})`;
+  document.getElementById('sdesc_' + key).textContent = SPEAKING_RUBRIC[key].desc[bandId];
+  const avg = roundUpTo5(Object.values(speakRubric).reduce((a,b)=>a+b,0) / 6);
+  const eq = getEquiv(avg);
+  document.getElementById('sFinalDet').textContent = avg;
+  document.getElementById('sFinalCefr').textContent = eq.cefr;
+  document.getElementById('sFinalEquiv').textContent = `IELTS ${eq.ielts} · TOEFL ${eq.toefl}`;
+}
+
+const PROMPTS = [{"id": 1, "prompt": "Should schools spend more time teaching students how to communicate clearly? Good communication helps in daily life, work, and relationships. How important is it compared to subjects like math or science? Why do you think so?"}, {"id": 2, "prompt": "Think of advice someone gave you that you still remember today. Who gave you this advice, and what was the situation? How has it helped you in your life, and why do you think it was important?"}, {"id": 3, "prompt": "Why is learning history useful? How do events from the past shape the way people think today? Can learning history help people make better decisions for the future?"}, {"id": 4, "prompt": "Are today’s cities good places for people to stay healthy? Think about parks, sidewalks, bike lanes, and access to fresh food. Do cities make it easy for people to exercise and eat well, or do they create problems?"}, {"id": 5, "prompt": "Think about a time you found a better way to do something, like studying, cooking, or solving a problem. What did you change, and how did it help? Did it save time, make things easier, or improve your results?"}];
+const SAMPLES_HTML = "\n<div class=\"sample-box\"><strong>Score 145 (C1) \u2014 Groups &amp; Organizations:</strong> Discussed both benefits and disadvantages with an extended dance club illustration, natural ~130 WPM flow, conditionals ('if I were to join'), and precise vocabulary ('incorporate', 'choreographing').</div>\n<div class=\"sample-box\"><strong>Score 115 (B2) \u2014 Clear vs. Open-Ended Art:</strong> Clear preference supported by art gallery example, consistent comfortable pace, but frequent fillers ('eh', 'ah', 'um') and uneven agreement/comparative phrasing.</div>\n<div class=\"sample-box\"><strong>Score 80 (B1) \u2014 Place Most Connected To:</strong> Spoke about grandmother's house and garden, but repetitive/disjointed structure, frequent false starts, weak grammar control ('will be become', 'There is a lots of'), and flat/robotic intonation.</div>\n";
+let cur = null, timer = null, timeLeft = 30, lastAudioUrl = null, lastDur = 0;
+
+function startPrompt(idOverride) {
+  clearInterval(timer);
+  const pid = idOverride || Number(document.getElementById('promptSelect').value);
+  document.getElementById('promptSelect').value = pid;
+  cur = PROMPTS.find(p => p.id === pid);
+  document.getElementById('introCard').classList.add('hidden');
+  renderPrep();
+}
+
+function runTimer(secs, cls, label, onDone) {
+  clearInterval(timer);
+  const untimed = document.getElementById('untimedToggle').checked;
+  const pill = document.getElementById('timerPill');
+  pill.classList.remove('prep', 'rec');
+  if (untimed) { pill.textContent = '⏱ Untimed'; return; }
+  timeLeft = secs;
+  if (cls) pill.classList.add(cls);
+  pill.textContent = label + ' ' + formatTime(timeLeft);
+  timer = setInterval(() => {
+    timeLeft--;
+    pill.textContent = label + ' ' + formatTime(timeLeft);
+    if (timeLeft <= 0) { clearInterval(timer); onDone(); }
+  }, 1000);
+}
+
+function renderPrep() {
+  document.getElementById('appRoot').innerHTML = `
+    <div class="card">
+      <div class="flex-between" style="margin-bottom:12px;">
+        <span class="tag tag-mid">Preparation (30s) — Speaking Sample #${cur.id} of 5</span>
+        <button class="btn btn-blue" onclick="beginSpeaking()">🎙 Record Now (3:00)</button>
+      </div>
+      <div class="prompt-box">${escHtml(cur.prompt)}</div>
+    </div>`;
+  runTimer(30, 'prep', '⏳ Prep', beginSpeaking);
+}
+
+async function beginSpeaking() {
+  clearInterval(timer);
+  document.getElementById('appRoot').innerHTML = `
+    <div class="card">
+      <div class="prompt-box">${escHtml(cur.prompt)}</div>
+      <div class="rec-box">
+        <div style="font-weight:800;color:#DC2626;font-size:1.05rem;"><span class="rec-dot"></span>Recording Your Speaking Sample (1–3 minutes)</div>
+        <p style="font-size:0.85rem;color:var(--muted);margin:6px 0 12px;">Remember: on the real DET, this sample is shared with institutions.</p>
+        <button class="btn btn-danger" onclick="finishSpeaking()">⏹ Stop &amp; Score Sample</button>
+      </div>
+      <div id="livePrev" style="background:#FAFBFD;border:1px solid var(--border);border-radius:10px;padding:10px;min-height:80px;font-size:0.9rem;">Listening...</div>
+    </div>`;
+  await startMicRecording(t => { const p = document.getElementById('livePrev'); if (p) p.textContent = t || 'Listening...'; });
+  runTimer(180, 'rec', '🎙 Rec', finishSpeaking);
+}
+
+async function finishSpeaking() {
+  clearInterval(timer);
+  document.getElementById('timerPill').textContent = '⏱ Done';
+  document.getElementById('timerPill').classList.remove('rec', 'prep');
+  const rec = await stopMicRecording();
+  lastAudioUrl = rec.audioUrl; lastDur = rec.durationSec;
+  showScore(rec.transcript);
+}
+
+function showScore(transcript) {
+  const diag = analyzeSpeech(transcript, lastDur, 150);
+  const audioHtml = lastAudioUrl
+    ? `<div style="margin:12px 0;"><b>Your Recorded Speaking Sample:</b><br><audio controls src="${lastAudioUrl}" style="width:100%;margin-top:6px;"></audio></div>`
+    : `<div class="tip-box">Microphone recording was not enabled. You can still type/paste your transcript below and score with the 2026 rubric.</div>`;
+  document.getElementById('appRoot').innerHTML = `
+    <div class="card">
+      <div class="flex-between" style="margin-bottom:12px;">
+        <h2>Results — Speaking Sample #${cur.id}</h2>
+        <div class="flex-gap">
+          <button class="btn btn-outline" onclick="document.getElementById('introCard').classList.remove('hidden');document.getElementById('appRoot').innerHTML='';">All Prompts</button>
+          ${cur.id < 5 ? `<button class="btn btn-primary" onclick="startPrompt(${cur.id+1})">Next Prompt →</button>` : ''}
+        </div>
+      </div>
+      <div id="scoreArea"></div>
+    </div>`;
+  renderSpeakingScorePanel('scoreArea', diag, audioHtml, transcript, SAMPLES_HTML, newT => showScore(newT));
+}
+</script>
+</body>
+</html>
